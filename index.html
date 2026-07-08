@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏰 The Hogwarts Chronicle</title>
+    <!-- Link to Custom Magical Stylesheets -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Google Fonts for Wizarding Aesthetic -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Fauna+One&display=swap" rel="stylesheet">
+<style>/* ============================================================
+   THE HOGWARTS CHRONICLE — Stylesheet
+   Design language: a leather-bound spellbook read by candlelight.
+   Night-sky sections (dark indigo) alternate with parchment
+   panels (aged cream). Gold leaf marks the thread that ties them.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cinzel+Decorative:wght@700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap');
+
+/* ---------- Design tokens ---------- */
+:root {
+  /* Core palette */
+  --void:        #0b0a13;   /* night sky, header/hero background */
+  --void-soft:   #14121f;   /* secondary dark panels */
+  --parchment:   #f2e8d0;   /* aged paper */
+  --parchment-2: #e9dcbc;   /* slightly deeper paper, cards on parchment */
+  --ink:         #2a2013;   /* body text on parchment */
+  --ink-soft:    #4a3d28;
+  --mist:        #d9d3e6;   /* body text on dark */
+  --mist-dim:    #a79fc0;
+
+  --gold:        #c9a227;
+  --gold-bright: #e8c766;
+  --gold-dim:    #8a7020;
+
+  /* House colors — used deliberately only in the Houses section */
+  --gryffindor:  #740001;
+  --gryffindor-2:#d3a625;
+  --slytherin:   #1a472a;
+  --slytherin-2: #aaaaaa;
+  --hufflepuff:  #ecb939;
+  --hufflepuff-2:#372e29;
+  --ravenclaw:   #0e1a40;
+  --ravenclaw-2: #946b2d;
+
+  /* Type */
+  --font-display: 'Cinzel', serif;
+  --font-display-deco: 'Cinzel Decorative', serif;
+  --font-body: 'EB Garamond', serif;
+  --font-mono: 'Space Mono', monospace;
+
+  /* Layout */
+  --max-w: 1180px;
+  --radius: 4px;
+  --shadow-soft: 0 12px 32px rgba(0,0,0,0.35);
+  --shadow-gold: 0 0 24px rgba(201,162,39,0.35);
+
+  --nav-h: 76px;
+}
+
+/* ---------- Reset ---------- */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+body {
+  margin: 0;
+  background: var(--void);
+  color: var(--mist);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  margin: 0 0 0.5em;
+}
+
+h2 {
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  text-align: center;
+  color: var(--gold-bright);
+  position: relative;
+  padding-bottom: 0.5em;
+}
+
+/* Signature flourish under every section heading — a lit wick */
+h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 72px; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  box-shadow: 0 0 12px 1px rgba(232,199,102,0.7);
+}
+
+section h2 { color: var(--gold-bright); }
+.welcome-section h2,
+.form-section h2 { color: var(--ink); }
+.welcome-section h2::after,
+.form-section h2::after { background: linear-gradient(90deg, transparent, var(--gold-dim), transparent); }
+
+::selection { background: var(--gold); color: var(--void); }
+
+/* Focus visibility, kept intact everywhere */
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ============================================================
+   1. HEADER / NAV
+   ============================================================ */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  column-gap: 1.5rem;
+  height: var(--nav-h);
+  padding: 0 clamp(1.25rem, 4vw, 3rem);
+  background: rgba(11, 10, 19, 0.72);
+  backdrop-filter: blur(10px) saturate(140%);
+  border-bottom: 1px solid rgba(201,162,39,0.18);
+  transition: background 0.35s ease, box-shadow 0.35s ease, height 0.35s ease;
+}
+header.is-scrolled {
+  background: rgba(11, 10, 19, 0.95);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+  height: 60px;
+}
+
+header h1 {
+  font-family: var(--font-display-deco);
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  color: var(--gold-bright);
+  margin: 0;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  text-shadow: 0 0 18px rgba(232,199,102,0.35);
+}
+
+header nav {
+  grid-column: 2;
+  justify-self: center;
+}
+
+header nav ul {
+  display: flex;
+  justify-content: center;
+  gap: clamp(0.6rem, 1.6vw, 1.6rem);
+}
+
+.nav-toggle { grid-column: 3; justify-self: end; }
+
+header nav a {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mist-dim);
+  position: relative;
+  padding: 0.4em 0.1em;
+  transition: color 0.25s ease;
+}
+header nav a::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 100%;
+  bottom: -2px;
+  height: 1.5px;
+  background: var(--gold);
+  transition: right 0.3s ease;
+}
+header nav a:hover,
+header nav a.is-active { color: var(--gold-bright); }
+header nav a:hover::after,
+header nav a.is-active::after { right: 0; }
+
+/* Mobile nav toggle (injected by script.js when the viewport is narrow) */
+.nav-toggle {
+  display: none;
+  width: 40px; height: 40px;
+  border: 1px solid rgba(201,162,39,0.4);
+  border-radius: var(--radius);
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+}
+.nav-toggle span,
+.nav-toggle span::before,
+.nav-toggle span::after {
+  content: '';
+  position: absolute;
+  left: 9px; right: 9px;
+  height: 2px;
+  background: var(--gold-bright);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.nav-toggle span { top: 19px; }
+.nav-toggle span::before { top: -7px; }
+.nav-toggle span::after { top: 7px; }
+.nav-toggle.is-open span { background: transparent; }
+.nav-toggle.is-open span::before { transform: translateY(7px) rotate(45deg); }
+.nav-toggle.is-open span::after { transform: translateY(-7px) rotate(-45deg); }
+
+@media (max-width: 860px) {
+  .nav-toggle { display: block; }
+  header nav {
+    position: fixed;
+    top: var(--nav-h); left: 0; right: 0;
+    background: rgba(11,10,19,0.98);
+    border-bottom: 1px solid rgba(201,162,39,0.2);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+  header nav.is-open { max-height: 70vh; overflow-y: auto; }
+  header nav ul { flex-direction: column; padding: 0.5rem clamp(1.25rem, 4vw, 3rem) 1.5rem; gap: 0; }
+  header nav a { display: block; padding: 0.85em 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+}
+
+/* Flash messages */
+[style*="1c170e"] {
+  font-family: var(--font-mono) !important;
+  letter-spacing: 0.03em;
+}
+
+/* ============================================================
+   2. HERO — with floating-candle signature element
+   ============================================================ */
+.hero {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 2rem;
+  min-height: 82vh;
+  padding: 4rem clamp(1.25rem, 5vw, 5rem);
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(201,162,39,0.08), transparent 55%),
+    radial-gradient(ellipse at 80% 100%, rgba(116,0,1,0.12), transparent 50%),
+    var(--void);
+}
+
+/* Candles: injected as .candle elements by script.js */
+.candle {
+  position: absolute;
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #efe4c4, #b9a876);
+  box-shadow: 0 0 0 rgba(0,0,0,0);
+  pointer-events: none;
+  z-index: 1;
+}
+.candle::after {
+  content: '';
+  position: absolute;
+  top: -10px; left: 50%;
+  width: 7px; height: 10px;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, #ffe9a8 0%, #ffb648 45%, rgba(255,140,0,0) 75%);
+  border-radius: 50% 50% 40% 40%;
+  filter: blur(0.3px);
+  animation: flicker 2.4s ease-in-out infinite;
+}
+.candle { animation: drift 9s ease-in-out infinite; }
+@keyframes drift {
+  0%, 100% { transform: translateY(0) rotate(-0.5deg); }
+  50% { transform: translateY(-14px) rotate(0.5deg); }
+}
+@keyframes flicker {
+  0%, 100% { opacity: 1; transform: translateX(-50%) scale(1); }
+  30% { opacity: 0.85; transform: translateX(-50%) scale(0.93) rotate(-2deg); }
+  55% { opacity: 1; transform: translateX(-52%) scale(1.05); }
+  80% { opacity: 0.9; transform: translateX(-48%) scale(0.97) rotate(2deg); }
+}
+
+.hero-content { position: relative; z-index: 2; }
+.hero-content h2 {
+  text-align: left;
+  font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+  color: var(--parchment);
+  text-shadow: 0 0 30px rgba(201,162,39,0.25);
+  max-width: 14ch;
+}
+.hero-content h2::after { left: 0; transform: none; }
+.hero-content p {
+  color: var(--mist-dim);
+  font-size: 1.15rem;
+  max-width: 46ch;
+  margin-bottom: 2rem;
+}
+
+.hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+.hero-buttons button {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.95em 1.6em;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.hero-buttons button:first-child {
+  background: var(--gold);
+  border: 1px solid var(--gold);
+  color: var(--void);
+}
+.hero-buttons button:first-child:hover {
+  background: var(--gold-bright);
+  box-shadow: var(--shadow-gold);
+  transform: translateY(-2px);
+}
+.hero-buttons button:last-child {
+  background: transparent;
+  border: 1px solid rgba(217,211,230,0.4);
+  color: var(--mist);
+}
+.hero-buttons button:last-child:hover {
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+  transform: translateY(-2px);
+}
+
+.hero-image {
+  position: relative;
+  z-index: 2;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft), 0 0 0 1px rgba(201,162,39,0.25);
+}
+.hero-image img { aspect-ratio: 4/5; object-fit: cover; }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; text-align: left; min-height: auto; padding-top: 3rem; }
+  .hero-image { order: -1; max-width: 340px; }
+}
+
+/* ============================================================
+   3. WELCOME SECTION — parchment panel
+   ============================================================ */
+.welcome-section {
+  background: var(--parchment);
+  color: var(--ink);
+  padding: 5rem clamp(1.25rem, 6vw, 8rem);
+  text-align: center;
+  position: relative;
+}
+.welcome-section::before,
+.welcome-section::after {
+  content: '';
+  position: absolute; left: 0; right: 0; height: 14px;
+  background:
+    linear-gradient(180deg, var(--void) 0%, transparent 100%);
+}
+.welcome-section::before { top: 0; }
+.welcome-section::after { bottom: 0; transform: rotate(180deg); }
+
+.welcome-section p {
+  max-width: 68ch;
+  margin: 0 auto;
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+/* ============================================================
+   4. CHARACTERS — portrait cards on dark ground
+   ============================================================ */
+section#characters {
+  background: var(--void);
+  padding: 5rem clamp(1.25rem, 5vw, 4rem);
+}
+#characters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 260px));
+  justify-content: center;
+  justify-items: center;
+  gap: 2.4rem 2rem;
+  max-width: var(--max-w);
+  margin: 3rem auto 0;
+}
+#characters > h2 { grid-column: 1 / -1; }
+#characters hr { display: none; }
+
+#characters article {
+  width: 100%;
+  background: var(--void-soft);
+  border: 1px solid rgba(201,162,39,0.15);
+  border-radius: var(--radius);
+  padding: 2rem 1.4rem 1.75rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#characters article:hover {
+  border-color: var(--gold);
+  box-shadow: var(--shadow-gold);
+  transform: translateY(-6px);
+}
+
+#characters article img {
+  width: 120px; height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin: 0 auto 1.25rem;
+  border: 1px solid var(--gold-dim);
+  outline: 1px solid rgba(201,162,39,0.35);
+  outline-offset: 4px;
+  padding: 0;
+}
+#characters article h3 {
+  color: var(--gold-bright);
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.85rem;
+  position: relative;
+  padding-bottom: 0.7rem;
+}
+#characters article h3::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 30px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+}
+#characters article p {
+  color: var(--mist-dim);
+  font-size: 0.94rem;
+  max-width: 30ch;
+}
+
+/* ============================================================
+   5. HOGWARTS HOUSES — canonical house colors, used with intent
+   ============================================================ */
+#houses {
+  background: var(--void-soft);
+  padding: 5rem clamp(1.25rem, 5vw, 4rem);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 260px));
+  justify-content: center;
+  justify-items: center;
+  gap: 2rem;
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+#houses > h2 { grid-column: 1 / -1; }
+
+#houses article {
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius);
+  padding: 2.5rem 1.75rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(255,255,255,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+#houses article:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 36px rgba(0,0,0,0.4);
+}
+
+#houses article::before {
+  content: '';
+  position: absolute; inset: 0;
+  z-index: -1;
+  opacity: 0.9;
+  transition: opacity 0.3s ease;
+}
+#houses article:hover::before { opacity: 1; }
+
+#houses article:nth-of-type(1)::before { background: linear-gradient(160deg, var(--gryffindor), #2b0000); }
+#houses article:nth-of-type(2)::before { background: linear-gradient(160deg, var(--slytherin), #06140c); }
+#houses article:nth-of-type(3)::before { background: linear-gradient(160deg, var(--hufflepuff-2), #1a1512); }
+#houses article:nth-of-type(4)::before { background: linear-gradient(160deg, var(--ravenclaw), #060a1a); }
+
+#houses article img {
+  width: 84px; height: 84px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin: 0 auto 1.35rem;
+  border: 1px solid rgba(255,255,255,0.85);
+  outline: 1px solid rgba(255,255,255,0.3);
+  outline-offset: 4px;
+}
+#houses article:nth-of-type(1) h3 { color: var(--gryffindor-2); }
+#houses article:nth-of-type(2) h3 { color: var(--slytherin-2); }
+#houses article:nth-of-type(3) h3 { color: var(--hufflepuff); }
+#houses article:nth-of-type(4) h3 { color: var(--ravenclaw-2); }
+#houses article h3 {
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  position: relative;
+  padding-bottom: 0.85rem;
+  margin-bottom: 0.85rem;
+}
+#houses article h3::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 34px; height: 1px;
+  background: currentColor;
+  opacity: 0.55;
+}
+#houses article p {
+  color: rgba(255,255,255,0.78);
+  font-size: 0.92rem;
+  max-width: 26ch;
+}
+
+/* ============================================================
+   6. SPELL ENCYCLOPEDIA — ledger table
+   ============================================================ */
+.table-section {
+  background: var(--parchment);
+  color: var(--ink);
+  padding: 5rem clamp(1.25rem, 5vw, 4rem);
+}
+.table-section h2 { color: var(--ink); }
+.table-section h2::after { background: linear-gradient(90deg, transparent, var(--gold-dim), transparent); }
+
+.table-section table {
+  max-width: 760px;
+  margin: 2.5rem auto 0;
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--parchment-2);
+  box-shadow: var(--shadow-soft);
+}
+.table-section caption {
+  caption-side: top;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+.table-section thead th {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--ink);
+  color: var(--gold-bright);
+  padding: 0.9em 1.2em;
+  text-align: left;
+}
+.table-section tbody td {
+  padding: 0.85em 1.2em;
+  border-bottom: 1px solid rgba(42,32,19,0.12);
+  font-size: 0.98rem;
+}
+.table-section tbody tr:nth-child(even) { background: rgba(201,162,39,0.08); }
+.table-section tbody tr {
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+.table-section tbody tr:hover {
+  background: rgba(201,162,39,0.22);
+  box-shadow: inset 0 0 0 1px var(--gold-dim);
+}
+.table-section td strong {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+/* ============================================================
+   7. MAGICAL CREATURES — tag chips
+   ============================================================ */
+.list-section:not(.timeline-box) {
+  background: var(--void);
+  padding: 5rem clamp(1.25rem, 5vw, 4rem);
+  text-align: center;
+}
+.creatures-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+  max-width: 900px;
+  margin: 2.5rem auto 0;
+}
+.creatures-list li {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  padding: 0.7em 1.3em;
+  border: 1px solid rgba(201,162,39,0.35);
+  border-radius: 999px;
+  color: var(--mist);
+  background: var(--void-soft);
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: default;
+}
+.creatures-list li:hover {
+  background: var(--gold);
+  color: var(--void);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-gold);
+}
+
+/* ============================================================
+   8. MOVIE TIMELINE — a real sequence, numbered deliberately
+   ============================================================ */
+.timeline-box {
+  background: var(--void-soft);
+  padding: 5rem clamp(1.25rem, 5vw, 4rem);
+}
+.movie-timeline {
+  position: relative;
+  max-width: 640px;
+  margin: 3rem auto 0;
+  padding-left: 2.5rem;
+}
+.movie-timeline::before {
+  content: '';
+  position: absolute;
+  left: 11px; top: 6px; bottom: 6px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--gold), transparent);
+}
+.movie-timeline li {
+  position: relative;
+  padding: 0.9em 0 0.9em 1.2em;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--mist);
+  counter-increment: film;
+}
+.movie-timeline { counter-reset: film; }
+.movie-timeline li::before {
+  content: counter(film, upper-roman);
+  position: absolute;
+  left: -2.5rem;
+  top: 0.75em;
+  width: 24px; height: 24px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--void);
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--void-soft);
+}
+.movie-timeline li:hover { color: var(--gold-bright); }
+
+/* ============================================================
+   9. GALLERY — hover reveal + lightbox
+   ============================================================ */
+.gallery-section {
+  background: var(--void);
+  padding: 5rem clamp(1.25rem, 5vw, 4rem);
+  text-align: center;
+}
+.gallery-section > p {
+  max-width: 62ch;
+  margin: 0 auto;
+  color: var(--mist-dim);
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.1rem;
+  max-width: var(--max-w);
+  margin: 2.5rem auto 0;
+}
+.gallery-grid figure {
+  position: relative;
+  margin: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  aspect-ratio: 4/3;
+}
+.gallery-grid img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.gallery-grid figure:hover img { transform: scale(1.08); }
+.gallery-grid figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 0.9em 1em;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--parchment);
+  background: linear-gradient(0deg, rgba(0,0,0,0.85), transparent);
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+.gallery-grid figure:hover figcaption { transform: translateY(0); }
+
+/* Lightbox (built by script.js) */
+.lightbox {
+  position: fixed; inset: 0; z-index: 300;
+  display: none;
+  align-items: center; justify-content: center;
+  background: rgba(6,5,10,0.92);
+  padding: 2rem;
+}
+.lightbox.is-open { display: flex; }
+.lightbox img {
+  max-width: min(880px, 92vw);
+  max-height: 84vh;
+  object-fit: contain;
+  border: 1px solid rgba(201,162,39,0.4);
+  box-shadow: 0 0 60px rgba(201,162,39,0.2);
+  border-radius: var(--radius);
+}
+.lightbox-close {
+  position: absolute; top: 1.5rem; right: 1.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--gold-bright);
+  background: none; border: 1px solid var(--gold-dim);
+  border-radius: var(--radius);
+  padding: 0.5em 0.9em;
+  cursor: pointer;
+}
+.lightbox-caption {
+  position: absolute; bottom: 2rem; left: 0; right: 0;
+  text-align: center;
+  font-family: var(--font-mono);
+  color: var(--mist-dim);
+  font-size: 0.85rem;
+}
+
+/* ============================================================
+   10. FORMS — Admission & Contact
+   ============================================================ */
+.form-section {
+  background: var(--parchment);
+  color: var(--ink);
+  padding: 5rem clamp(1.25rem, 5vw, 4rem);
+}
+.form-section.contact-theme {
+  background: var(--void-soft);
+  color: var(--mist);
+}
+.form-section.contact-theme h2 { color: var(--gold-bright); }
+.form-section.contact-theme h2::after { background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.form-section.contact-theme > p { color: var(--mist-dim); }
+
+.form-section > p {
+  text-align: center;
+  max-width: 60ch;
+  margin: 0 auto 2.5rem;
+  color: var(--ink-soft);
+}
+
+.form-section form {
+  max-width: 640px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem 1.3rem;
+  background: var(--parchment-2);
+  padding: 2.2rem clamp(1.25rem, 4vw, 2.5rem);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+}
+.form-section.contact-theme form { background: var(--void); }
+
+.form-section label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 0.35em;
+  display: block;
+}
+.form-section.contact-theme label { color: var(--mist-dim); }
+
+.form-section input,
+.form-section select,
+.form-section textarea {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 0.7em 0.85em;
+  background: var(--parchment);
+  border: 1px solid rgba(42,32,19,0.25);
+  border-radius: var(--radius);
+  color: var(--ink);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.form-section.contact-theme input,
+.form-section.contact-theme select,
+.form-section.contact-theme textarea {
+  background: var(--void-soft);
+  color: var(--mist);
+  border-color: rgba(201,162,39,0.25);
+}
+.form-section input:focus,
+.form-section select:focus,
+.form-section textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201,162,39,0.18);
+  outline: none;
+}
+.form-section input.field-invalid,
+.form-section select.field-invalid,
+.form-section textarea.field-invalid {
+  border-color: var(--gryffindor);
+  box-shadow: 0 0 0 3px rgba(116,0,1,0.15);
+}
+
+.form-section label[for="full_name"],
+.form-section label[for="owl_mail"],
+.form-section label[for="reason"],
+.form-section label[for="contact_name"],
+.form-section label[for="contact_email"],
+.form-section label[for="contact_subject"],
+.form-section label[for="contact_message"] { grid-column: 1 / -1; }
+.form-section input[id="full_name"],
+.form-section input[id="owl_mail"],
+.form-section textarea,
+.form-section input[id="contact_name"],
+.form-section input[id="contact_email"],
+.form-section input[id="contact_subject"] { grid-column: 1 / -1; }
+
+.form-section button[type="submit"] {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.9em 2em;
+  background: var(--gold);
+  border: 1px solid var(--gold);
+  color: var(--void);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.form-section button[type="submit"]:hover {
+  background: var(--gold-bright);
+  box-shadow: var(--shadow-gold);
+  transform: translateY(-2px);
+}
+.form-section button[type="submit"]:disabled {
+  opacity: 0.55; cursor: not-allowed; transform: none; box-shadow: none;
+}
+
+@media (max-width: 640px) {
+  .form-section form { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   11. QUOTES — candlelit blockquotes
+   ============================================================ */
+.quotes-section {
+  background: var(--void);
+  padding: 5rem clamp(1.25rem, 5vw, 4rem);
+  text-align: center;
+}
+.quote-container {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 760px;
+  margin: 2.5rem auto 0;
+}
+blockquote {
+  position: relative;
+  margin: 0;
+  padding: 1.6rem 2rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--parchment);
+  background: radial-gradient(ellipse at 50% -10%, rgba(232,199,102,0.12), transparent 65%), var(--void-soft);
+  border-left: 2px solid var(--gold);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+blockquote cite {
+  display: block;
+  margin-top: 0.75em;
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+}
+
+/* ============================================================
+   12. CONTACT — styled under .form-section.contact-theme above
+   ============================================================ */
+
+/* ============================================================
+   13. FOOTER
+   ============================================================ */
+footer {
+  background: var(--void-soft);
+  border-top: 1px solid rgba(201,162,39,0.2);
+  padding: 3.5rem clamp(1.25rem, 5vw, 4rem) 2rem;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 2.5rem;
+  max-width: var(--max-w);
+  margin: 0 auto 2rem;
+}
+.footer-grid h3 {
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  margin-bottom: 0.9em;
+}
+.footer-about p { color: var(--mist-dim); font-size: 0.95rem; max-width: 42ch; }
+.footer-links li,
+.footer-socials li { margin-bottom: 0.6em; }
+.footer-links a,
+.footer-socials a {
+  font-size: 0.92rem;
+  color: var(--mist-dim);
+  position: relative;
+  transition: color 0.2s ease;
+}
+.footer-links a:hover,
+.footer-socials a:hover { color: var(--gold-bright); }
+
+.copyright {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  color: var(--mist-dim);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding-top: 1.5rem;
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+
+@media (max-width: 700px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+}
+
+/* ============================================================
+   14. SCROLL-REVEAL (generic, driven by script.js)
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+/* Trailer modal (built by script.js) */
+.trailer-modal {
+  position: fixed; inset: 0; z-index: 300;
+  display: none;
+  align-items: center; justify-content: center;
+  background: rgba(6,5,10,0.92);
+  padding: 2rem;
+}
+.trailer-modal.is-open { display: flex; }
+.trailer-card {
+  max-width: 480px;
+  background: var(--void-soft);
+  border: 1px solid rgba(201,162,39,0.35);
+  border-radius: var(--radius);
+  padding: 2.5rem 2rem;
+  text-align: center;
+  box-shadow: var(--shadow-gold);
+}
+.trailer-card h3 {
+  color: var(--gold-bright);
+  font-size: 1.2rem;
+}
+.trailer-card p {
+  color: var(--mist-dim);
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+}
+.trailer-card button {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.7em 1.6em;
+  background: transparent;
+  border: 1px solid var(--gold-dim);
+  color: var(--gold-bright);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.trailer-card button:hover { border-color: var(--gold-bright); background: rgba(201,162,39,0.1); }</style>
+
+</head>
+<body>
+
+    <!-- 1️⃣ Header Section -->
+    <header>
+        <h1>The Hogwarts Chronicle</h1>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#characters">Characters</a></li>
+                <li><a href="#houses">Hogwarts Houses</a></li>
+                <li><a href="#spells">Spells</a></li>
+                <li><a href="#creatures">Magical Creatures</a></li>
+                <li><a href="#timeline">Movies</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#admission">Admission</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Flask Flash Alert Messages for Form Feedback -->
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        <div style="padding: 15px; border: 1px solid #d4af37; background: #1c170e; text-align: center; font-weight: bold; color: #fff;">
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endwith %}
+
+    <!-- 2️⃣ Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Step Beyond Platform 9¾</h2>
+            <p>Welcome to The Hogwarts Chronicle — your gateway to the enchanting Wizarding World. Explore legendary witches and wizards, discover powerful spells, magical creatures, iconic locations, and unforgettable adventures that have inspired millions across generations.</p>
+            <div class="hero-buttons">
+                <button onclick="scrollToSection('characters')">Explore the Wizarding World</button>
+                <button onclick="playTrailer()">Watch the Official Trailer</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1547756536-cde3673fa2e5?q=80&w=600" alt="Harry Potter standing before Hogwarts Castle.">
+        </div>
+    </section>
+
+    <!-- 3️⃣ Welcome Section -->
+    <section class="welcome-section">
+        <h2>Welcome to the Wizarding World</h2>
+        <p>Magic is not merely about spells and wands; it is about courage, friendship, sacrifice, and hope. The Wizarding World created by J.K. Rowling continues to inspire millions through unforgettable stories and timeless characters. This website celebrates every magical journey from Hogwarts School of Witchcraft and Wizardry to the final battle against darkness.</p>
+    </section>
+
+    <!-- 4️⃣ Featured Characters -->
+    <section id="Characters">
+            <h2>The Characters</h2>
+            <article>
+                <img src="https://i.pinimg.com/originals/bf/76/b6/bf76b6ab393db03cab4822334f6ed7a9.png"
+                    alt="Harry Potter" width="200">
+                <h3>Harry Potter</h3>
+                <p>Known as "The Boy Who Lived," Harry Potter's extraordinary courage and unwavering determination
+                    shaped the future of the Wizarding World.</p>
+            </article>
+            <hr />
+            <article>
+                <img src="https://i.pinimg.com/736x/8b/34/9d/8b349d9a8058cc21c49bf4f413e6ce02.jpg"
+                    alt="Hermoine Granger" width="200">
+                <h3>Hermoine Granger</h3>
+                <p>Brilliant, compassionate, and fearless, Hermione proved that intelligence is among the greatest forms
+                    of magic.</p>
+            </article>
+            <hr />
+            <article>
+                <img src="https://i.pinimg.com/736x/39/60/e0/3960e0a0f4edc9c188861ded35bb8fd4.jpg" alt="Ron Weasley"
+                    width="200">
+                <h3>Ron Weasley</h3>
+                <p>Loyal and brave, Ron stood beside his friends through every challenge, reminding us that friendship
+                    is true magic.</p>
+            </article>
+            <hr />
+            <article>
+                <img src="https://i.pinimg.com/736x/41/9f/49/419f497f5dc8689dc5c0ee1a4893576d.jpg" alt="Draco Malfoy"
+                    width="200">
+                <h3>Draco Malfoy</h3>
+                <p>A proud and arrogant student whose journey from antagonist to ally revealed the complexity of human
+                    nature.</p>
+            </article>
+            <hr />
+            <article>
+                <img src="https://i.pinimg.com/736x/e3/cd/88/e3cd88cadc43dd1736e519c7a4bc984e.jpg"
+                    alt="Albus Dumbledore" width="200">
+                <h3>Albus Percival Wolfric Brian Dumbledore</h3>
+                <p>One of history's greatest wizards whose wisdom and kindness guided generations of students at
+                    Hogwarts.</p>
+            </article>
+            <hr />
+            <article>
+                <img src="https://i.pinimg.com/736x/96/59/61/9659614bf4ade718e2f91aa66d9e8cfe.jpg" alt="Severus Snape"
+                    width="200">
+                <h3>Severus Snape</h3>
+                <p>A mysterious professor whose hidden sacrifices revealed extraordinary loyalty and love.</p>
+            </article>
+            <hr />
+            <article>
+                <img src="https://i.pinimg.com/736x/fb/f8/91/fbf89178d14a4a6532a4d2bbe1072a0a.jpg" alt="Lord Voldemort"
+                    width="200">
+                <h3>Lord Voldemort</h3>
+                <p>The darkest wizard of modern history whose pursuit of immortality threatened the entire magical
+                    community.</p>
+            </article>
+            <hr />
+            <article>
+                <img src="https://i.pinimg.com/vwebpf/1200x/6b/68/51/6b68517b67889b7d7a2fb86529befa5c.webp"
+                    alt="Bellatrix Lestrange" width="200">
+                <h3>Bellatrix Lestrange</h3>
+                <p>A fierce and loyal Death Eater known for her brutality and unwavering devotion to Lord Voldemort.</p>
+            </article>
+            <hr />
+        </section>
+
+    <!-- 5️⃣ Hogwarts Houses -->
+    <section id="Hogwarts Houses">
+            <h2>Hogwarts Houses</h2>
+            <article>
+                <img src="https://i.pinimg.com/736x/5b/d9/0b/5bd90bbbe331ec7036ba0b26e8aaa702.jpg"
+                    alt="Gryffindor House" width="200">
+                <h3>Gryffindor</h3>
+                <p>Known for bravery, courage, and chivalry, Gryffindor House values daring and determination.</p>
+            </article>
+            <article>
+                <img src="https://i.pinimg.com/736x/85/3a/2e/853a2e08df03fda74a484d1966b1c14f.jpg" alt="Slytherin House"
+                    width="200">
+                <h3>Slytherin</h3>
+                <p>Known for ambition, cunning, and resourcefulness, Slytherin House values determination and strategic
+                    thinking.</p>
+            </article>
+            <article>
+                <img src="https://i.pinimg.com/736x/86/b6/0e/86b60ef3f40f9adc483dd456a98b6ea9.jpg"
+                    alt="Hufflepuff House" width="200">
+                <h3>Hufflepuff</h3>
+                <p>Known for loyalty, hard work, and dedication, Hufflepuff House values fairness and commitment.</p>
+            </article>
+            <article>
+                <img src="https://i.pinimg.com/736x/87/f5/69/87f56992548445e440c76854bad25af3.jpg" alt="Ravenclaw House"
+                    width="200">
+                <h3>Ravenclaw</h3>
+                <p>Known for intelligence, creativity, and wisdom, Ravenclaw House values learning and knowledge.</p>
+            </article>
+        </section>
+
+    <!-- 6️⃣ Spell Encyclopedia -->
+    <section id="spells" class="table-section">
+        <h2>Spell Encyclopedia</h2>
+        <table>
+            <caption>A comprehensive list of essential wizarding charms and hexes</caption>
+            <thead>
+                <tr>
+                    <th>Spell</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>Lumos</strong></td><td>Creates magical light</td></tr>
+                <tr><td><strong>Nox</strong></td><td>Turns off Lumos</td></tr>
+                <tr><td><strong>Expelliarmus</strong></td><td>Disarms an opponent</td></tr>
+                <tr><td><strong>Alohomora</strong></td><td>Unlocks doors</td></tr>
+                <tr><td><strong>Accio</strong></td><td>Summons objects</td></tr>
+                <tr><td><strong>Expecto Patronum</strong></td><td>Repels Dementors</td></tr>
+                <tr><td><strong>Wingardium Leviosa</strong></td><td>Levitates objects</td></tr>
+                <tr><td><strong>Stupefy</strong></td><td>Stuns an enemy</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- 7️⃣ Magical Creatures -->
+    <section id="creatures" class="list-section">
+        <h2>Magical Creatures</h2>
+        <ul class="creatures-list">
+            <li>Phoenix</li>
+            <li>Hippogriff</li>
+            <li>Basilisk</li>
+            <li>Thestral</li>
+            <li>Dementor</li>
+            <li>House Elf</li>
+            <li>Acromantula</li>
+            <li>Niffler</li>
+            <li>Hungarian Horntail</li>
+            <li>Buckbeak</li>
+        </ul>
+    </section>
+
+    <!-- 8️⃣ Movie Timeline -->
+    <section id="timeline" class="list-section timeline-box">
+        <h2>The Complete Harry Potter Saga</h2>
+        <ol class="movie-timeline">
+            <li>Philosopher's Stone</li>
+            <li>Chamber of Secrets</li>
+            <li>Prisoner of Azkaban</li>
+            <li>Goblet of Fire</li>
+            <li>Order of the Phoenix</li>
+            <li>Half-Blood Prince</li>
+            <li>Deathly Hallows – Part 1</li>
+            <li>Deathly Hallows – Part 2</li>
+        </ol>
+    </section>
+
+    <!-- 9️⃣ Gallery -->
+    <section id="gallery" class="gallery-section">
+        <h2>Gallery of Magical Moments</h2>
+        <p>Explore iconic scenes from Hogwarts, breathtaking magical landscapes, legendary battles, and unforgettable memories that continue to captivate fans around the globe.</p>
+        <div class="gallery-grid">
+            <figure>
+                <img src="https://images.unsplash.com/photo-1547756536-cde3673fa2e5?q=80&w=400" alt="Hogwarts Castle">
+                <figcaption>Hogwarts Castle</figcaption>
+            </figure>
+            <figure>
+                <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=400" alt="The Great Hall">
+                <figcaption>The Great Hall</figcaption>
+            </figure>
+            <figure>
+                <img src="https://images.unsplash.com/photo-1532274402911-5a369e4c4bb5?q=80&w=400" alt="Platform 9¾">
+                <figcaption>Platform 9¾</figcaption>
+            </figure>
+            <figure>
+                <img src="https://images.unsplash.com/photo-1601042879364-f3947d3f9c16?q=80&w=400" alt="Diagon Alley">
+                <figcaption>Diagon Alley</figcaption>
+            </figure>
+            <figure>
+                <img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?q=80&w=400" alt="The Forbidden Forest">
+                <figcaption>The Forbidden Forest</figcaption>
+            </figure>
+            <figure>
+                <img src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?q=80&w=400" alt="Hogwarts Express">
+                <figcaption>Hogwarts Express</figcaption>
+            </figure>
+            <figure>
+                <img src="https://images.unsplash.com/photo-1618336753974-aae8e04506aa?q=80&w=400" alt="The Golden Trio">
+                <figcaption>The Golden Trio</figcaption>
+            </figure>
+            <figure>
+                <img src="https://images.unsplash.com/photo-1514539079130-25950c84af65?q=80&w=400" alt="The Battle of Hogwarts">
+                <figcaption>The Battle of Hogwarts</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- 🔟 Hogwarts Admission Form -->
+    <section id="admission" class="form-section">
+        <h2>Apply for Admission</h2>
+        <p>Every young witch and wizard dreams of receiving a Hogwarts acceptance letter. Complete the form below and begin your magical journey.</p>
+        <form action="/submit-admission" method="POST">
+            <label for="full_name">Full Name</label>
+            <input type="text" id="full_name" name="full_name" required placeholder="Harry Potter">
+
+            <label for="age">Age</label>
+            <input type="number" id="age" name="age" required min="11" max="18">
+
+            <label for="owl_mail">Owl Mail Address</label>
+            <input type="text" id="owl_mail" name="owl_mail" required placeholder="The Cupboard under the Stairs, Little Whinging">
+
+            <label for="house_preference">House Preference</label>
+            <select id="house_preference" name="house_preference">
+                <option value="Gryffindor">Gryffindor</option>
+                <option value="Slytherin">Slytherin</option>
+                <option value="Ravenclaw">Ravenclaw</option>
+                <option value="Hufflepuff">Hufflepuff</option>
+            </select>
+
+            <label for="wand_core">Wand Core</label>
+            <select id="wand_core" name="wand_core">
+                <option value="Phoenix Feather">Phoenix Feather</option>
+                <option value="Dragon Heartstring">Dragon Heartstring</option>
+                <option value="Unicorn Hair">Unicorn Hair</option>
+            </select>
+
+            <label for="blood_status">Blood Status</label>
+            <select id="blood_status" name="blood_status">
+                <option value="Pure-blood">Pure-blood</option>
+                <option value="Half-blood">Half-blood</option>
+                <option value="Muggle-born">Muggle-born</option>
+            </select>
+
+            <label for="subject">Favourite Subject</label>
+            <input type="text" id="subject" name="subject" placeholder="Defense Against the Dark Arts">
+
+            <label for="professor">Favourite Professor</label>
+            <input type="text" id="professor" name="professor" placeholder="Professor McGonagall">
+
+            <label for="reason">Why do you wish to study at Hogwarts?</label>
+            <textarea id="reason" name="reason" rows="4" placeholder="I want to learn magic to defend the wizarding world..."></textarea>
+
+            <button type="submit">Submit Application</button>
+        </form>
+    </section>
+
+    <!-- 1️⃣1️⃣ Famous Quotes -->
+    <section class="quotes-section">
+        <h2>Words of Wisdom</h2>
+        <div class="quote-container">
+            <blockquote>
+                "It does not do to dwell on dreams and forget to live."
+                <cite>— Albus Dumbledore</cite>
+            </blockquote>
+            <blockquote>
+                "Happiness can be found even in the darkest of times, if one only remembers to turn on the light."
+                <cite>— Albus Dumbledore</cite>
+            </blockquote>
+            <blockquote>
+                "After all this time?"<br>"Always."
+                <cite>— Severus Snape</cite>
+            </blockquote>
+        </div>
+    </section>
+
+    <!-- 1️⃣2️⃣ Contact Section -->
+    <section id="contact" class="form-section contact-theme">
+        <h2>Contact the Ministry of Magic</h2>
+        <p>Have a magical suggestion or wish to share your thoughts? Send an owl message to us using the form below.</p>
+        <form action="/contact-ministry" method="POST">
+            <label for="contact_name">Name</label>
+            <input type="text" id="contact_name" name="name" required>
+
+            <label for="contact_email">Email</label>
+            <input type="email" id="contact_email" name="email" required>
+
+            <label for="contact_subject">Subject</label>
+            <input type="text" id="contact_subject" name="subject" required>
+
+            <label for="contact_message">Message</label>
+            <textarea id="contact_message" name="message" rows="5" required></textarea>
+
+            <button type="submit">Send Owl</button>
+        </form>
+    </section>
+
+    <!-- 1️⃣3️⃣ Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-about">
+                <h3>About</h3>
+                <p>The Hogwarts Chronicle is an independent fan-created website dedicated to celebrating the magical universe of Harry Potter through knowledge, storytelling, and creativity.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#characters">Characters</a></li>
+                    <li><a href="#houses">Houses</a></li>
+                    <li><a href="#spells">Spells</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-socials">
+                <h3>Social Links</h3>
+                <ul>
+                    <li><a href="#" target="_blank">Instagram</a></li>
+                    <li><a href="#" target="_blank">Facebook</a></li>
+                    <li><a href="#" target="_blank">X (Twitter)</a></li>
+                    <li><a href="#" target="_blank">YouTube</a></li>
+                </ul>
+            </div>
+        </div>
+        <p class="copyright">© 2026 The Hogwarts Chronicle. Crafted with passion for every witch, wizard, and devoted Potterhead.</p>
+    </footer>
+
+    <!-- JavaScript Injection -->
+    <script>/* ============================================================
+   THE HOGWARTS CHRONICLE — Behavior
+   ============================================================ */
+(() => {
+  'use strict';
+
+  document.addEventListener('DOMContentLoaded', init);
+
+  function init() {
+    normalizeSectionIds();
+    setupHeaderScroll();
+    setupMobileNav();
+    setupActiveNavLink();
+    setupScrollReveal();
+    setupFloatingCandles();
+    setupGalleryLightbox();
+    setupFormEnhancements();
+    setupFooterYear();
+  }
+
+  /* ----------------------------------------------------------
+     Section ids in the source markup are inconsistent
+     (e.g. id="Characters" vs href="#characters",
+     id="Hogwarts Houses" containing a space). Normalize them
+     once at load so every nav link and scrollToSection() call
+     resolves correctly, without editing the template.
+  ---------------------------------------------------------- */
+  const ID_MAP = {
+    characters: 'Characters',
+    houses: 'Hogwarts Houses',
+    spells: 'spells',
+    creatures: 'creatures',
+    timeline: 'timeline',
+    gallery: 'gallery',
+    admission: 'admission',
+    contact: 'contact',
+  };
+
+  function findSectionFor(key) {
+    const wanted = ID_MAP[key];
+    if (!wanted) return null;
+    // exact id match first
+    let el = document.getElementById(wanted);
+    if (el) return el;
+    // fall back to case-insensitive / whitespace-tolerant match
+    const target = wanted.replace(/\s+/g, '').toLowerCase();
+    const all = document.querySelectorAll('[id]');
+    for (const node of all) {
+      if (node.id.replace(/\s+/g, '').toLowerCase() === target) return node;
+    }
+    return null;
+  }
+
+  function normalizeSectionIds() {
+    Object.keys(ID_MAP).forEach((key) => {
+      const el = findSectionFor(key);
+      if (el) {
+        el.id = key; // rewrite to the clean slug used by #hash links
+        el.classList.add('section-anchor');
+      }
+    });
+  }
+
+  /* ----------------------------------------------------------
+     scrollToSection() — called by the hero button's
+     onclick="scrollToSection('characters')" in the markup.
+     Exposed on window so inline handlers keep working.
+  ---------------------------------------------------------- */
+  window.scrollToSection = function scrollToSection(id) {
+    const el = document.getElementById(id) || findSectionFor(id);
+    if (!el) return;
+    const navH = document.querySelector('header')?.offsetHeight || 0;
+    const top = el.getBoundingClientRect().top + window.scrollY - navH - 12;
+    window.scrollTo({ top, behavior: 'smooth' });
+  };
+
+  /* ----------------------------------------------------------
+     playTrailer() — the "Watch the Official Trailer" button.
+     No real video is attached to this template, so we show a
+     small in-world modal rather than link to a guessed URL.
+  ---------------------------------------------------------- */
+  window.playTrailer = function playTrailer() {
+    let modal = document.querySelector('.trailer-modal');
+    if (!modal) modal = buildTrailerModal();
+    modal.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+  };
+
+  function buildTrailerModal() {
+    const modal = document.createElement('div');
+    modal.className = 'trailer-modal';
+    modal.innerHTML = `
+      <div class="trailer-card">
+        <h3>The reel has gone missing</h3>
+        <p>A mischievous poltergeist has made off with the trailer footage.
+           Peeves is being questioned by the Bloody Baron as we speak &mdash;
+           check back soon.</p>
+        <button type="button" data-close-trailer>Close</button>
+      </div>`;
+    document.body.appendChild(modal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal || e.target.hasAttribute('data-close-trailer')) {
+        closeTrailerModal(modal);
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeTrailerModal(modal);
+    });
+    return modal;
+  }
+
+  function closeTrailerModal(modal) {
+    modal.classList.remove('is-open');
+    document.body.style.overflow = '';
+  }
+
+  /* ----------------------------------------------------------
+     Header: solid background once the page has scrolled
+  ---------------------------------------------------------- */
+  function setupHeaderScroll() {
+    const header = document.querySelector('header');
+    if (!header) return;
+    const onScroll = () => {
+      header.classList.toggle('is-scrolled', window.scrollY > 40);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  /* ----------------------------------------------------------
+     Mobile nav toggle — injects a hamburger button so the
+     existing <nav><ul> works as a collapsible menu on narrow
+     screens without changing the markup.
+  ---------------------------------------------------------- */
+  function setupMobileNav() {
+    const header = document.querySelector('header');
+    const nav = header?.querySelector('nav');
+    if (!header || !nav) return;
+
+    const toggle = document.createElement('button');
+    toggle.className = 'nav-toggle';
+    toggle.setAttribute('aria-label', 'Toggle navigation menu');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.innerHTML = '<span></span>';
+    header.appendChild(toggle);
+
+    toggle.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('is-open');
+      toggle.classList.toggle('is-open', isOpen);
+      toggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    nav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('is-open');
+        toggle.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  /* ----------------------------------------------------------
+     Highlight the nav link for the section currently in view
+  ---------------------------------------------------------- */
+  function setupActiveNavLink() {
+    const links = Array.from(document.querySelectorAll('header nav a[href^="#"]'));
+    if (!links.length) return;
+    const sections = links
+      .map((a) => document.querySelector(a.getAttribute('href')))
+      .filter(Boolean);
+    if (!sections.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          links.forEach((a) => a.classList.remove('is-active'));
+          const match = links.find((a) => a.getAttribute('href') === `#${entry.target.id}`);
+          match?.classList.add('is-active');
+        });
+      },
+      { rootMargin: '-40% 0px -50% 0px', threshold: 0 }
+    );
+    sections.forEach((s) => observer.observe(s));
+  }
+
+  /* ----------------------------------------------------------
+     Generic fade-up reveal for cards, articles, list items
+  ---------------------------------------------------------- */
+  function setupScrollReveal() {
+    const targets = document.querySelectorAll(
+      'article, .gallery-grid figure, blockquote, .movie-timeline li, .creatures-list li'
+    );
+    if (!targets.length) return;
+
+    if (!('IntersectionObserver' in window)) {
+      targets.forEach((t) => t.classList.add('is-visible'));
+      return;
+    }
+
+    targets.forEach((t) => t.classList.add('reveal'));
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+    targets.forEach((t) => observer.observe(t));
+  }
+
+  /* ----------------------------------------------------------
+     Floating candles — the hero's signature ambient element,
+     echoing the Great Hall's enchanted ceiling candles.
+  ---------------------------------------------------------- */
+  function setupFloatingCandles() {
+    const hero = document.querySelector('.hero');
+    if (!hero) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const count = window.innerWidth < 700 ? 5 : 10;
+    for (let i = 0; i < count; i++) {
+      const candle = document.createElement('div');
+      candle.className = 'candle';
+      const height = 24 + Math.random() * 30;
+      candle.style.height = `${height}px`;
+      candle.style.left = `${4 + Math.random() * 92}%`;
+      candle.style.top = `${8 + Math.random() * 55}%`;
+      candle.style.animationDelay = `${(Math.random() * 6).toFixed(2)}s`;
+      candle.style.opacity = String(0.35 + Math.random() * 0.4);
+      hero.appendChild(candle);
+    }
+  }
+
+  /* ----------------------------------------------------------
+     Gallery lightbox
+  ---------------------------------------------------------- */
+  function setupGalleryLightbox() {
+    const figures = document.querySelectorAll('.gallery-grid figure');
+    if (!figures.length) return;
+
+    const lightbox = document.createElement('div');
+    lightbox.className = 'lightbox';
+    lightbox.innerHTML = `
+      <button type="button" class="lightbox-close" data-close-lightbox>Close ✕</button>
+      <img alt="">
+      <div class="lightbox-caption"></div>`;
+    document.body.appendChild(lightbox);
+
+    const imgEl = lightbox.querySelector('img');
+    const captionEl = lightbox.querySelector('.lightbox-caption');
+
+    figures.forEach((fig) => {
+      fig.setAttribute('tabindex', '0');
+      fig.setAttribute('role', 'button');
+      const open = () => {
+        const src = fig.querySelector('img')?.getAttribute('src');
+        const caption = fig.querySelector('figcaption')?.textContent || '';
+        if (!src) return;
+        imgEl.src = src;
+        imgEl.alt = caption;
+        captionEl.textContent = caption;
+        lightbox.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      };
+      fig.addEventListener('click', open);
+      fig.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+      });
+    });
+
+    const close = () => {
+      lightbox.classList.remove('is-open');
+      document.body.style.overflow = '';
+    };
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox || e.target.hasAttribute('data-close-lightbox')) close();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+  }
+
+  /* ----------------------------------------------------------
+     Forms: lightweight client-side validation feedback and a
+     "Sorting Hat" accent that tints the admission form's
+     submit button to match the chosen house.
+  ---------------------------------------------------------- */
+  const HOUSE_ACCENTS = {
+    Gryffindor: '#740001',
+    Slytherin: '#1a472a',
+    Hufflepuff: '#ecb939',
+    Ravenclaw: '#0e1a40',
+  };
+
+  function setupFormEnhancements() {
+    document.querySelectorAll('form').forEach((form) => {
+      const requiredFields = form.querySelectorAll('[required]');
+
+      form.addEventListener('submit', (e) => {
+        let hasInvalid = false;
+        requiredFields.forEach((field) => {
+          const valid = field.checkValidity();
+          field.classList.toggle('field-invalid', !valid);
+          if (!valid) hasInvalid = true;
+        });
+        if (hasInvalid) {
+          e.preventDefault();
+          const firstInvalid = form.querySelector('.field-invalid');
+          firstInvalid?.focus();
+        }
+      });
+
+      requiredFields.forEach((field) => {
+        field.addEventListener('input', () => field.classList.remove('field-invalid'));
+        field.addEventListener('blur', () => {
+          if (field.value) field.classList.toggle('field-invalid', !field.checkValidity());
+        });
+      });
+    });
+
+    const houseSelect = document.getElementById('house_preference');
+    const submitBtn = houseSelect?.closest('form')?.querySelector('button[type="submit"]');
+    if (houseSelect && submitBtn) {
+      const applyAccent = () => {
+        const color = HOUSE_ACCENTS[houseSelect.value];
+        if (color) {
+          submitBtn.style.background = color;
+          submitBtn.style.borderColor = color;
+          submitBtn.style.color = '#f2e8d0';
+        }
+      };
+      applyAccent();
+      houseSelect.addEventListener('change', applyAccent);
+    }
+  }
+
+  /* ----------------------------------------------------------
+     Footer copyright year stays current automatically
+  ---------------------------------------------------------- */
+  function setupFooterYear() {
+    const copyright = document.querySelector('.copyright');
+    if (!copyright) return;
+    copyright.textContent = copyright.textContent.replace(/©\s*\d{4}/, `© ${new Date().getFullYear()}`);
+  }
+})();</script>
+</body>
+</html>
